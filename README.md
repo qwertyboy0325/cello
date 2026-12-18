@@ -13,8 +13,14 @@ The built-in five-frame scene, *Cloud Courier*, lets us test an artist’s workf
 - Pick a palette color or sample directly from the canvas.
 - Fill enclosed regions, choose whether color lines act as boundaries, and close small horizontal or vertical gaps.
 - Switch between paint and main-line editing, then draw corrections with the pencil.
-- Pan, zoom and move between frames using a thumbnail strip.
+- Pan, zoom and move between frames using a vertical frame strip.
 - Undo and redo edits independently on each frame.
+
+## Paint workspace
+
+The current alpha uses a dark, canvas-centered layout. Tools, fill settings and a light table sit on the left. Reference art, a color chart, a magnified pixel view, layers and frame previews sit on the right.
+
+Press **Tab** to switch groups of ten colors, **Q** to switch editing planes, or **Enter** to hide the panels. Panels can be moved and restored from the Window menu.
 
 ## Validation
 
