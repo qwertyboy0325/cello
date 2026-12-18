@@ -13,6 +13,7 @@ The source code remains private. The public preview passed four desktop tests on
 The built-in five-frame scene, *Cloud Courier*, lets us test an artist’s workflow from the first fill to a correction several frames later.
 
 - Pick a palette color or sample directly from the canvas.
+- While using Fill, sample from the F9 reference image and return to the canvas. The internal build tracks each press and release separately, including a reference pick and a fill in a single frame.
 - Fill enclosed regions, choose whether color lines act as boundaries, and close small horizontal or vertical gaps.
 - Optionally paint the first adjacent pixel layer of the sample’s red guides while keeping them as fill boundaries. This experimental mode can leave part of a thick line visible.
 - Press **O** and drag a rectangle to fill transparent holes enclosed by paint or guides. Holes touching the selection edge stay unchanged. One undo reverses the entire fill.
@@ -31,7 +32,7 @@ Press **Tab** to switch groups of ten colors, **Q** to switch editing planes, or
 
 ## Internal build validation
 
-The desktop prototype builds on macOS and Windows. The latest release-mode run passed 57 engine tests and 33 desktop tests on each platform. Automated coverage includes switching color groups with Tab and then changing planes with Q, compositing across tile boundaries, and retaining edit history after undoing and starting a new branch. Interactive checks on macOS covered filling, sampling, switching planes and frames, and using the undo and redo controls. Windows interaction testing is still pending.
+The desktop prototype builds on macOS and Windows. The latest release-mode run passed 57 engine tests and 40 desktop tests on each platform. Automated coverage includes switching color groups with Tab and then changing planes with Q, compositing across tile boundaries, and retaining edit history after undoing and starting a new branch. Interactive checks on macOS covered filling, sampling, switching planes and frames, and using the undo and redo controls. Windows interaction testing is still pending.
 
 ## Current limitations
 
