@@ -6,7 +6,7 @@ Cello is a desktop coloring tool in development for hand-drawn 2D animation. It 
 
 The public preview includes five built-in frames. **Closing the window discards all edits.** Saving, importing and exporting are unavailable. Windows is unsigned and the Mac app is not notarized. The release page includes checksums and a short test guide.
 
-The source code remains private. The public preview passed four desktop tests on each platform. The development notes below describe a newer internal build. Experimental guide painting, rectangle fill and the Ctrl/Cmd+B alpha check are absent from the public preview.
+The source code remains private. The public preview passed four desktop tests on each platform. The development notes below describe a newer internal build. Experimental guide painting, rectangle fill, paint extension and the Ctrl/Cmd+B alpha check are absent from the public preview.
 
 ## Internal development build
 
@@ -16,6 +16,7 @@ The built-in five-frame scene, *Cloud Courier*, lets us test an artist’s workf
 - Fill enclosed regions, choose whether color lines act as boundaries, and close small horizontal or vertical gaps.
 - Optionally paint the first adjacent pixel layer of the sample’s red guides while keeping them as fill boundaries. This experimental mode can leave part of a thick line visible.
 - Press **O** and drag a rectangle to fill transparent holes enclosed by paint or guides. Holes touching the selection edge stay unchanged. One undo reverses the entire fill.
+- Press **U** and drag from paint into a transparent hole. Releasing fills the first connected hole with the starting color. Escape cancels the drag.
 - Toggle an alpha check with **Ctrl+B** or **Cmd+B**. Opaque white counts as painted. Sampling and undo history stay unchanged.
 - Switch between paint and main-line editing, then draw corrections with the pencil.
 - Pan, zoom and move between frames using a vertical frame strip.
@@ -29,7 +30,7 @@ Press **Tab** to switch groups of ten colors, **Q** to switch editing planes, or
 
 ## Internal build validation
 
-The desktop prototype builds on macOS and Windows. The latest release-mode run passed 50 engine tests and 21 desktop tests on each platform. Automated coverage includes switching color groups with Tab and then changing planes with Q, compositing across tile boundaries, and retaining edit history after undoing and starting a new branch. Interactive checks on macOS covered filling, sampling, switching planes and frames, and using the undo and redo controls. Windows interaction testing is still pending.
+The desktop prototype builds on macOS and Windows. The latest release-mode run passed 54 engine tests and 29 desktop tests on each platform. Automated coverage includes switching color groups with Tab and then changing planes with Q, compositing across tile boundaries, and retaining edit history after undoing and starting a new branch. Interactive checks on macOS covered filling, sampling, switching planes and frames, and using the undo and redo controls. Windows interaction testing is still pending.
 
 ## Current limitations
 
