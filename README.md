@@ -10,6 +10,8 @@ The source code remains private. The public preview passed four desktop tests on
 
 ## Internal development build
 
+Use **Help → Copy build info** to include the package version, build label, OS and architecture in a bug report. Unnumbered builds show **Local build**. This menu action is available in development builds only.
+
 The built-in five-frame scene, *Cloud Courier*, lets us test an artist’s workflow from the first fill to a correction several frames later.
 
 - Pick a palette color or sample directly from the canvas.
@@ -34,7 +36,7 @@ Press **Tab** to switch groups of ten colors, **Q** to switch editing planes, or
 
 ## Internal build validation
 
-The desktop prototype builds on macOS and Windows. The latest release-mode run passed 120 engine tests and 65 desktop tests on each platform. Automated coverage includes switching color groups with Tab and then changing planes with Q, compositing across tile boundaries, and retaining edit history after undoing and starting a new branch. Synthetic input tests cover sampling before and after wheel zoom, reopening a frozen reference, panning past the paper edge, rapid frame changes, tool selection and palette clicks in the same input batch as a fill. Middle-button panning cancels pending palette clicks to prevent accidental writes. The internal build checks Alt at press time for palette writes and rolls back RGB drags that leave their slider. In-memory tests verify that three fill operations leave pixels and history unchanged when the history budget falls one byte short. Main-line preview tests cover all 256 alpha values over white. Interactive checks on macOS covered filling, sampling, switching planes and frames, and using the undo and redo controls. Windows interaction testing is still pending.
+The desktop prototype builds on macOS and Windows. The latest release-mode run passed 123 engine tests and 67 desktop tests on each platform. Automated coverage includes switching color groups with Tab and then changing planes with Q, compositing across tile boundaries, and retaining edit history after undoing and starting a new branch. Synthetic input tests cover sampling before and after wheel zoom, reopening a frozen reference, panning past the paper edge, rapid frame changes, tool selection and palette clicks in the same input batch as a fill. Middle-button panning cancels pending palette clicks to prevent accidental writes. The internal build checks Alt at press time for palette writes and rolls back RGB drags that leave their slider. In-memory tests verify that three fill operations leave pixels and history unchanged when the history budget falls one byte short. Main-line preview tests cover all 256 alpha values over white. Interactive checks on macOS covered filling, sampling, switching planes and frames, and using the undo and redo controls. Windows interaction testing is still pending.
 
 A test-only history experiment checks that compact enclosure edits reproduce the same pixels and changed bounds across undo, redo and branching. Desktop builds still use the original in-memory history format.
 
