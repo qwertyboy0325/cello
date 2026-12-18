@@ -18,8 +18,8 @@ The built-in five-frame scene, *Cloud Courier*, lets us test an artist’s workf
 - Optionally paint the first adjacent pixel layer of the sample’s red guides while keeping them as fill boundaries. Enable **3 px straight (beta)** to reach the center of eligible three-pixel lines. The last side filled takes the center. Curves and intersections can still show part of the guide.
 - Press **O** and drag a rectangle to fill transparent holes enclosed by paint or guides. For an irregular selection, enable **Freehand** in the tool options and release to close the outline. Holes touching the selection edge stay unchanged. One undo reverses the entire fill. The engine checks connected horizontal spans and uses transparency masks for wide selections.
 - Press **U** and drag from paint into a transparent hole. The first connected hole previews the starting color during the drag. Release to commit. Escape cancels the drag.
-- In the default paint view, local paint edits refresh the changed rectangle in both the canvas and the frame preview. Guide edits still refresh the full frame.
-- Toggle an alpha check with **Ctrl+B** or **Cmd+B**. Opaque white counts as painted. Sampling and undo history stay unchanged.
+- In the paint view, including during alpha checks, local paint edits refresh the changed rectangle in both the canvas and the frame preview. Guide edits still refresh the full frame.
+- Toggle an alpha check with **Ctrl+B** or **Cmd+B**. Opaque white counts as painted. The check temporarily hides the light table overlay and uses nearest-neighbor sampling for crisp mask edges. The eyedropper still samples the normal preview. Toggling the check leaves undo history unchanged.
 - Switch between paint and main-line editing, then draw corrections with the pencil.
 - Pan, zoom and move between frames using a vertical frame strip.
 - Undo and redo edits independently on each frame.
@@ -32,7 +32,7 @@ Press **Tab** to switch groups of ten colors, **Q** to switch editing planes, or
 
 ## Internal build validation
 
-The desktop prototype builds on macOS and Windows. The latest release-mode run passed 75 engine tests and 53 desktop tests on each platform. Automated coverage includes switching color groups with Tab and then changing planes with Q, compositing across tile boundaries, and retaining edit history after undoing and starting a new branch. Synthetic input tests cover rapid frame changes, tool selection and palette clicks in the same input batch as a fill. The internal build checks Alt at press time for palette writes and rolls back RGB drags that leave their slider. In-memory tests verify that three fill operations leave pixels and history unchanged when the history budget falls one byte short. Main-line preview tests cover all 256 alpha values over white. Interactive checks on macOS covered filling, sampling, switching planes and frames, and using the undo and redo controls. Windows interaction testing is still pending.
+The desktop prototype builds on macOS and Windows. The latest release-mode run passed 77 engine tests and 55 desktop tests on each platform. Automated coverage includes switching color groups with Tab and then changing planes with Q, compositing across tile boundaries, and retaining edit history after undoing and starting a new branch. Synthetic input tests cover rapid frame changes, tool selection and palette clicks in the same input batch as a fill. The internal build checks Alt at press time for palette writes and rolls back RGB drags that leave their slider. In-memory tests verify that three fill operations leave pixels and history unchanged when the history budget falls one byte short. Main-line preview tests cover all 256 alpha values over white. Interactive checks on macOS covered filling, sampling, switching planes and frames, and using the undo and redo controls. Windows interaction testing is still pending.
 
 ## Current limitations
 
