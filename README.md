@@ -1,19 +1,31 @@
 # Cello
 
-Cello is an experimental Rust engine for hand-drawn 2D animation coloring. Its goal is to let artists correct a line, fill a region, and revisit earlier choices without duplicating the entire canvas at every step.
+Cello is a desktop coloring tool in development for hand-drawn 2D animation. It brings line repair, region filling and frame review into one workspace.
 
-## Design
+**Alpha 0.1 · Internal prototype**
 
-- **Sparse canvas** — Allocate pixels in 64 × 64 tiles. Snapshots share unchanged tiles.
-- **Editable history** — Keep alternate versions reachable after returning to an earlier edit.
-- **Local processing** — Exercise the engine with synthetic frames in memory.
+This public repository tracks development milestones. The source code and builds are private. There is no public download or open-source license at this stage.
 
-## Project status
+## What works in the prototype
 
-Early engine development. There is no desktop application or downloadable release yet. In-memory history ends when the process exits. Crash recovery, durable storage, color-managed display, and editable PaintMan TGA interchange remain open research questions.
+The built-in five-frame scene, *Cloud Courier*, lets us test an artist’s workflow from the first fill to a correction several frames later.
+
+- Pick a palette color or sample directly from the canvas.
+- Fill enclosed regions, choose whether color lines act as boundaries, and close small horizontal or vertical gaps.
+- Switch between paint and main-line editing, then draw corrections with the pencil.
+- Pan, zoom and move between frames using a thumbnail strip.
+- Undo and redo edits independently on each frame.
+
+## Validation
+
+The desktop prototype builds on macOS and Windows. Engine and editor tests pass on both platforms. Interactive checks on macOS covered filling, sampling, switching planes and frames, and using the undo and redo controls. Windows interaction testing is still pending.
+
+## Current limitations
+
+The prototype works with the built-in scene only. Changes live in memory and disappear on exit. File import and export, crash recovery, color-managed display, tablet pressure and editable PaintMan TGA interchange remain unverified or unavailable.
 
 ## Next milestones
 
-1. Group changes across tile boundaries into a single undoable action.
-2. Measure memory use and editing latency under a bounded history budget.
-3. Test line repair and region fills against synthetic reference images.
+- Check the Windows editing workflow and tablet input.
+- Test larger scenes and measure the time from input to visible updates.
+- Validate file interchange and recovery with authorized test material.
