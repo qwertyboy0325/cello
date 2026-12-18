@@ -2,11 +2,13 @@
 
 Cello is a desktop coloring tool in development for hand-drawn 2D animation. It brings line repair, region filling and frame review into one workspace.
 
-**Alpha 0.1 · Internal prototype**
+**[Download Alpha 0.1 for Windows x64 or Apple Silicon Macs](https://github.com/qwertyboy0325/cello/releases/tag/v0.1.0-alpha.1)**
 
-This public repository tracks development milestones. The source code and builds are private. There is no public download or open-source license at this stage.
+The public preview includes five built-in frames. **Closing the window discards all edits.** Saving, importing and exporting are unavailable. Windows is unsigned and the Mac app is not notarized. The release page includes checksums and a short test guide.
 
-## What works in the prototype
+The source code remains private. The public preview passed four desktop tests on each platform. The development notes below describe a newer internal build. Experimental guide painting and the Ctrl/Cmd+B alpha check are absent from the public preview.
+
+## Internal development build
 
 The built-in five-frame scene, *Cloud Courier*, lets us test an artist’s workflow from the first fill to a correction several frames later.
 
@@ -24,7 +26,7 @@ The current alpha uses a dark, canvas-centered layout. Tools, fill settings and 
 
 Press **Tab** to switch groups of ten colors, **Q** to switch editing planes, or **Enter** to hide the panels. Panels can be moved and restored from the Window menu.
 
-## Validation
+## Internal build validation
 
 The desktop prototype builds on macOS and Windows. The latest release-mode run passed 41 engine tests and 21 desktop tests on each platform. Automated coverage includes switching color groups with Tab and then changing planes with Q, compositing across tile boundaries, and retaining edit history after undoing and starting a new branch. Interactive checks on macOS covered filling, sampling, switching planes and frames, and using the undo and redo controls. Windows interaction testing is still pending.
 
