@@ -12,6 +12,8 @@ The built-in five-frame scene, *Cloud Courier*, lets us test an artist’s workf
 
 - Pick a palette color or sample directly from the canvas.
 - Fill enclosed regions, choose whether color lines act as boundaries, and close small horizontal or vertical gaps.
+- Optionally paint the first adjacent pixel layer of the sample’s red guides while keeping them as fill boundaries. This experimental mode can leave part of a thick line visible.
+- Toggle an alpha check with **Ctrl+B** or **Cmd+B**. Opaque white counts as painted. Sampling and undo history stay unchanged.
 - Switch between paint and main-line editing, then draw corrections with the pencil.
 - Pan, zoom and move between frames using a vertical frame strip.
 - Undo and redo edits independently on each frame.
@@ -24,7 +26,7 @@ Press **Tab** to switch groups of ten colors, **Q** to switch editing planes, or
 
 ## Validation
 
-The desktop prototype builds on macOS and Windows. The latest release-mode run passed 25 engine tests and 11 desktop tests on each platform. Automated coverage includes switching color groups with Tab and then changing planes with Q, compositing across tile boundaries, and retaining edit history after undoing and starting a new branch. Interactive checks on macOS covered filling, sampling, switching planes and frames, and using the undo and redo controls. Windows interaction testing is still pending.
+The desktop prototype builds on macOS and Windows. The latest release-mode run passed 41 engine tests and 21 desktop tests on each platform. Automated coverage includes switching color groups with Tab and then changing planes with Q, compositing across tile boundaries, and retaining edit history after undoing and starting a new branch. Interactive checks on macOS covered filling, sampling, switching planes and frames, and using the undo and redo controls. Windows interaction testing is still pending.
 
 ## Current limitations
 
