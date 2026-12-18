@@ -32,7 +32,7 @@ Press **Tab** to switch groups of ten colors, **Q** to switch editing planes, or
 
 ## Internal build validation
 
-The desktop prototype builds on macOS and Windows. The latest release-mode run passed 57 engine tests and 40 desktop tests on each platform. Automated coverage includes switching color groups with Tab and then changing planes with Q, compositing across tile boundaries, and retaining edit history after undoing and starting a new branch. Interactive checks on macOS covered filling, sampling, switching planes and frames, and using the undo and redo controls. Windows interaction testing is still pending.
+The desktop prototype builds on macOS and Windows. The latest release-mode run passed 64 engine tests and 43 desktop tests on each platform. Automated coverage includes switching color groups with Tab and then changing planes with Q, compositing across tile boundaries, and retaining edit history after undoing and starting a new branch. Synthetic input tests also cover a fill followed by keyboard navigation and another edit in the same input batch. Main-line preview tests cover all 256 alpha values over white. Interactive checks on macOS covered filling, sampling, switching planes and frames, and using the undo and redo controls. Windows interaction testing is still pending.
 
 ## Current limitations
 
